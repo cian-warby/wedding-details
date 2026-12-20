@@ -181,7 +181,7 @@ html[lang="ar"] .note .place, html[lang="ar"] .note .date { letter-spacing: 0; f
 .divider { grid-area: div; background: var(--rule); margin: .5rem 0 1.5rem; }
 
 /* stamp + postmark */
-.stamp-wrap { grid-area: stamp; position: relative; justify-self: end; margin-bottom: 1rem; }
+.stamp-wrap { grid-area: stamp; position: relative; justify-self: end; margin-bottom: 2.5rem; }
 /* the shadow and tilt sit on a wrapper: a filter on the masked element itself gets masked away */
 .stamp-tilt {
   transform: rotate(3deg);
@@ -516,7 +516,7 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
               <p class="err" id="e-line1" data-i18n="eLine1">Please add the first line of your address.</p>
             </div>
             <div class="field" id="f-line2">
-              <label class="label" for="line2"><span data-i18n="lLine2">Address line 2</span> <span class="opt" data-i18n="optional2">— optional</span></label>
+              <label class="label" for="line2"><span data-i18n="lLine2">Address line 2</span></label>
               <input class="input" id="line2" name="address_line2" type="text" autocomplete="address-line2">
             </div>
             <div class="field" id="f-city">
@@ -525,7 +525,7 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
               <p class="err" id="e-city" data-i18n="eCity">Please add a city.</p>
             </div>
             <div class="field" id="f-county">
-              <label class="label" for="county"><span data-i18n="lCounty">County</span> <span class="opt" data-i18n="optional2">— optional</span></label>
+              <label class="label" for="county"><span data-i18n="lCounty">County</span></label>
               <input class="input" id="county" name="county" type="text" autocomplete="address-level1">
             </div>
             <div class="field" id="f-country">
