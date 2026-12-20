@@ -279,6 +279,8 @@ textarea.input:focus { box-shadow: none; background-image: repeating-linear-grad
 
 .row + .row { margin-top: 1.4rem; }
 .row[hidden] { display: none; }
+.addr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.25rem; }
+#f-line1, #f-line2 { grid-column: 1 / -1; }
 
 /* invite format choice */
 .choice { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -505,11 +507,37 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
           </div>
         </div>
 
-        <div class="row" id="row-address" hidden>
-          <div class="field" id="f-address">
-            <label class="label" for="address" data-i18n="lAddress">Postal address</label>
-            <textarea class="input" id="address" name="address" rows="3" autocomplete="street-address" required aria-describedby="e-address" data-i18n-ph="phAddress" placeholder="Street, town or city, postcode, country"></textarea>
-            <p class="err" id="e-address" data-i18n="eAddress">Please add the address we should post to.</p>
+        <div class="row addr-block" id="row-address" hidden>
+          <input type="hidden" name="address" id="addressFull">
+          <div class="addr-grid">
+            <div class="field" id="f-line1">
+              <label class="label" for="line1"><span data-i18n="lLine1">Address line 1</span></label>
+              <input class="input" id="line1" name="address_line1" type="text" autocomplete="address-line1" required aria-describedby="e-line1">
+              <p class="err" id="e-line1" data-i18n="eLine1">Please add the first line of your address.</p>
+            </div>
+            <div class="field" id="f-line2">
+              <label class="label" for="line2"><span data-i18n="lLine2">Address line 2</span> <span class="opt" data-i18n="optional2">— optional</span></label>
+              <input class="input" id="line2" name="address_line2" type="text" autocomplete="address-line2">
+            </div>
+            <div class="field" id="f-city">
+              <label class="label" for="city"><span data-i18n="lCity">City</span></label>
+              <input class="input" id="city" name="city" type="text" autocomplete="address-level2" required aria-describedby="e-city">
+              <p class="err" id="e-city" data-i18n="eCity">Please add a city.</p>
+            </div>
+            <div class="field" id="f-county">
+              <label class="label" for="county"><span data-i18n="lCounty">County</span> <span class="opt" data-i18n="optional2">— optional</span></label>
+              <input class="input" id="county" name="county" type="text" autocomplete="address-level1">
+            </div>
+            <div class="field" id="f-country">
+              <label class="label" for="country"><span data-i18n="lCountry">Country</span></label>
+              <input class="input" id="country" name="country" type="text" autocomplete="country-name" required aria-describedby="e-country">
+              <p class="err" id="e-country" data-i18n="eCountry">Please add a country.</p>
+            </div>
+            <div class="field" id="f-postcode">
+              <label class="label" for="postcode"><span data-i18n="lPostcode">Post code</span></label>
+              <input class="input" id="postcode" name="postcode" type="text" autocomplete="postal-code" required aria-describedby="e-postcode">
+              <p class="err" id="e-postcode" data-i18n="ePostcode">Please add a post code.</p>
+            </div>
           </div>
         </div>
 
@@ -558,7 +586,8 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
       mono: "R & C", ret1: "Palacio de Caranceja", ret2: "Caranceja · Cantabria · España",
       wish: "Beneath the palm and under the arches, we'd love you there.",
       lName: "Your full name", lPartner: "Partner's name", optional: "— if applicable",
-      lAddress: "Postal address", phAddress: "Street, town or city, postcode, country",
+      lLine1: "Address line 1", lLine2: "Address line 2", lCity: "City", lCounty: "County", lCountry: "Country", lPostcode: "Post code", optional2: "— optional",
+      eLine1: "Please add the first line of your address.", eCity: "Please add a city.", eCountry: "Please add a country.", ePostcode: "Please add a post code.",
       lFormat: "How would you like your invitation?", optDigital: "Digital, by email", optPhysical: "Physical, in the post", eFormat: "Please choose digital or physical.",
       lEmail: "Email address", send: "Post it", sending: "Posting…",
       eName: "Please add your name.", eAddress: "Please add the address we should post to.", eEmail: "Please add a valid email address.",
@@ -578,7 +607,8 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
       mono: "ر و ك", ret1: "قصر كارانسيخا", ret2: "كارانسيخا · كانتابريا · إسبانيا",
       wish: "تحت النخلة وبين الأقواس، يسعدنا وجودكم معنا.",
       lName: "الاسم الكامل", lPartner: "اسم الشريك", optional: "— إن وجد",
-      lAddress: "العنوان البريدي", phAddress: "الشارع، المدينة، الرمز البريدي، الدولة",
+      lLine1: "العنوان – السطر الأول", lLine2: "العنوان – السطر الثاني", lCity: "المدينة", lCounty: "المقاطعة", lCountry: "الدولة", lPostcode: "الرمز البريدي", optional2: "— اختياري",
+      eLine1: "يرجى كتابة السطر الأول من العنوان.", eCity: "يرجى كتابة المدينة.", eCountry: "يرجى كتابة الدولة.", ePostcode: "يرجى كتابة الرمز البريدي.",
       lFormat: "كيف تفضلون استلام دعوتكم؟", optDigital: "رقمية عبر البريد الإلكتروني", optPhysical: "مطبوعة عبر البريد", eFormat: "يرجى اختيار دعوة رقمية أو مطبوعة.",
       lEmail: "البريد الإلكتروني", send: "أرسلوه", sending: "جارٍ الإرسال…",
       eName: "يرجى كتابة اسمكم.", eAddress: "يرجى كتابة العنوان البريدي.", eEmail: "يرجى كتابة بريد إلكتروني صحيح.",
@@ -649,11 +679,15 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
   var status = document.getElementById("status");
   var checks = [
     { id: "name", wrap: "f-name" },
-    { id: "address", wrap: "f-address" },
+    { id: "line1", wrap: "f-line1" },
+    { id: "city", wrap: "f-city" },
+    { id: "country", wrap: "f-country" },
+    { id: "postcode", wrap: "f-postcode" },
     { id: "email", wrap: "f-email" }
   ];
   var addrRow = document.getElementById("row-address");
-  var addrEl = document.getElementById("address");
+  var addrEls = addrRow.querySelectorAll("input");
+  var ADDR_IDS = ["line1", "line2", "city", "county", "country", "postcode"];
   var formatWrap = document.getElementById("f-format");
   function format() {
     var r = form.querySelector('input[name="invite_format"]:checked');
@@ -662,8 +696,9 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
   function syncFormat() {
     var physical = format() === "Physical";
     addrRow.hidden = !physical;
-    addrEl.disabled = !physical;   // a disabled field is skipped by FormData and validation
-    if (!physical) document.getElementById("f-address").classList.remove("invalid");
+    // disabled fields are skipped by FormData and by validation
+    addrEls.forEach(function (el) { el.disabled = !physical; });
+    if (!physical) addrRow.querySelectorAll(".field").forEach(function (f) { f.classList.remove("invalid"); });
     if (format()) formatWrap.classList.remove("invalid");
   }
   form.querySelectorAll('input[name="invite_format"]').forEach(function (r) {
@@ -709,6 +744,10 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
     btn.disabled = true; status.textContent = "";
     var label = btn.querySelector("span"); label.textContent = T[lang].sending;
 
+    // one combined address too, so it reads as a label in the email and the sheet
+    document.getElementById("addressFull").value = ADDR_IDS
+      .map(function (id) { return document.getElementById(id).value.trim(); })
+      .filter(Boolean).join("\n");
     var data = new FormData(form);
     var toSheet = Promise.resolve();
     if (SHEET_URL) {

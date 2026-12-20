@@ -21,7 +21,13 @@ function doPost(e) {
       clean(p.address),
       clean(p.email),
       clean(p.lang),
-      clean(p.invite_format)
+      clean(p.invite_format),
+      clean(p.address_line1),
+      clean(p.address_line2),
+      clean(p.city),
+      clean(p.county),
+      clean(p.country),
+      clean(p.postcode)
     ]);
   } finally {
     lock.releaseLock();
