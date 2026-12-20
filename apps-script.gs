@@ -20,7 +20,8 @@ function doPost(e) {
       clean(p.partner_name),
       clean(p.address),
       clean(p.email),
-      clean(p.lang)
+      clean(p.lang),
+      clean(p.invite_format)
     ]);
   } finally {
     lock.releaseLock();

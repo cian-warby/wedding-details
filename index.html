@@ -278,6 +278,34 @@ textarea.input:focus { box-shadow: none; background-image: repeating-linear-grad
     var(--terracotta) calc(var(--line) - 1px), var(--terracotta) var(--line)); }
 
 .row + .row { margin-top: 1.4rem; }
+.row[hidden] { display: none; }
+
+/* invite format choice */
+.choice { border: 0; margin: 0; padding: 0; min-width: 0; }
+.choice legend { padding: 0; margin-bottom: .55rem; }
+.choice-opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.choice-opt { position: relative; }
+.choice-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.choice-opt span {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .45rem .95rem .45rem .7rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font: 400 1.05rem/1.2 var(--font-body);
+  color: var(--ink-soft);
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+html[lang="ar"] .choice-opt span { font-family: 'Tajawal', sans-serif; font-size: 1rem; }
+.choice-opt span::before {
+  content: ""; width: .8rem; height: .8rem; border-radius: 50%;
+  border: 1px solid var(--rule-strong); box-sizing: border-box;
+  transition: border .2s, background-color .2s;
+}
+.choice-opt input:hover + span { border-color: var(--terracotta); color: var(--ink); }
+.choice-opt input:checked + span { border-color: var(--terracotta); color: var(--ink); background: rgba(163, 79, 31, .07); }
+.choice-opt input:checked + span::before { border: .25rem solid var(--terracotta); }
+.choice-opt input:focus-visible + span { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+.field.invalid .choice-opt span { border-color: var(--error); }
 
 .err { display: none; font-size: .85rem; color: var(--error); margin-top: .25rem; }
 .field.invalid .err { display: block; }
@@ -418,7 +446,7 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
         <span class="logo" role="img" aria-label="Rand &amp; Cian monogram"></span>
         <p class="venue" data-i18n="ret1">Palacio de Caranceja</p>
         <p class="place" data-i18n="ret2">Caranceja · Cantabria · España</p>
-        <p class="date">31 · 07 · 2027</p>
+        <p class="date">17 · 07 · 2027</p>
         <p class="wish" data-i18n="wish">Beneath the palm and under the arches, we'd love you there.</p>
       </div>
       <span class="divider" aria-hidden="true"></span>
@@ -428,7 +456,7 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
           <div class="stamp">
             <div class="stamp-frame">
               <img src="assets/stamp-couple.jpg" alt="" width="96" height="104">
-              <span class="denom">31·VII·27</span>
+              <span class="denom">17·VII·27</span>
             </div>
           </div>
         </div>
@@ -439,7 +467,7 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
           <text font-family="Cormorant Garamond, serif" font-weight="700" font-size="10.5" letter-spacing="2.4" fill="currentColor" stroke="none">
             <textPath href="#ring">CARANCEJA · CANTABRIA · ESPAÑA ·</textPath>
           </text>
-          <text x="52" y="49" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="12" fill="currentColor" stroke="none">31 JUL</text>
+          <text x="52" y="49" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="12" fill="currentColor" stroke="none">17 JUL</text>
           <text x="52" y="63" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="12" fill="currentColor" stroke="none">2027</text>
           <g stroke-width="2.2" stroke-linecap="round">
             <path d="M102 30 q8 -6 16 0 t16 0 t16 0 t16 0"/>
@@ -451,6 +479,17 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
       </div>
 
       <div class="address">
+        <div class="row">
+          <fieldset class="field choice" id="f-format" aria-describedby="e-format">
+            <legend class="label" data-i18n="lFormat">How would you like your invitation?</legend>
+            <div class="choice-opts">
+              <label class="choice-opt"><input type="radio" name="invite_format" value="Digital" required><span data-i18n="optDigital">Digital, by email</span></label>
+              <label class="choice-opt"><input type="radio" name="invite_format" value="Physical"><span data-i18n="optPhysical">Physical, in the post</span></label>
+            </div>
+            <p class="err" id="e-format" data-i18n="eFormat">Please choose digital or physical.</p>
+          </fieldset>
+        </div>
+
         <div class="row">
           <div class="field" id="f-name">
             <label class="label" for="name" data-i18n="lName">Your full name</label>
@@ -466,7 +505,7 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
           </div>
         </div>
 
-        <div class="row">
+        <div class="row" id="row-address" hidden>
           <div class="field" id="f-address">
             <label class="label" for="address" data-i18n="lAddress">Postal address</label>
             <textarea class="input" id="address" name="address" rows="3" autocomplete="street-address" required aria-describedby="e-address" data-i18n-ph="phAddress" placeholder="Street, town or city, postcode, country"></textarea>
@@ -499,7 +538,7 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
           <span class="seal-mono"></span>
         </div>
         <h2 id="thanksTitle" data-i18n="thanks">Thank you — it's on its way to us.</h2>
-        <p data-i18n="thanksBody">We'll keep your details safe and post your invitation nearer the time.</p>
+        <p id="thanksBody" data-i18n="thanksBody">We'll keep your details safe and post your invitation nearer the time.</p>
         <button class="linkish" id="againBtn" type="button" data-i18n="again">Send details for another household</button>
       </div></div>
     </section>
@@ -520,12 +559,14 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
       wish: "Beneath the palm and under the arches, we'd love you there.",
       lName: "Your full name", lPartner: "Partner's name", optional: "— if applicable",
       lAddress: "Postal address", phAddress: "Street, town or city, postcode, country",
+      lFormat: "How would you like your invitation?", optDigital: "Digital, by email", optPhysical: "Physical, in the post", eFormat: "Please choose digital or physical.",
       lEmail: "Email address", send: "Post it", sending: "Posting…",
       eName: "Please add your name.", eAddress: "Please add the address we should post to.", eEmail: "Please add a valid email address.",
       fail: "That didn't send. Please try again, or email us directly.",
       thanks: "Thank you — it's on its way to us.",
       thanksNamed: "Thank you, {n} — it's on its way to us.",
       thanksBody: "We'll keep your details safe and post your invitation nearer the time.",
+      thanksBodyDigital: "We'll keep your details safe and email your invitation nearer the time.",
       again: "Send details for another household",
       help: 'Questions? Email us at <a href="mailto:hello@randandcian.com">hello@randandcian.com</a>',
       langBtn: "عربي", langBtnLang: "ar", dark: "Toggle dark mode"
@@ -538,12 +579,14 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
       wish: "تحت النخلة وبين الأقواس، يسعدنا وجودكم معنا.",
       lName: "الاسم الكامل", lPartner: "اسم الشريك", optional: "— إن وجد",
       lAddress: "العنوان البريدي", phAddress: "الشارع، المدينة، الرمز البريدي، الدولة",
+      lFormat: "كيف تفضلون استلام دعوتكم؟", optDigital: "رقمية عبر البريد الإلكتروني", optPhysical: "مطبوعة عبر البريد", eFormat: "يرجى اختيار دعوة رقمية أو مطبوعة.",
       lEmail: "البريد الإلكتروني", send: "أرسلوه", sending: "جارٍ الإرسال…",
       eName: "يرجى كتابة اسمكم.", eAddress: "يرجى كتابة العنوان البريدي.", eEmail: "يرجى كتابة بريد إلكتروني صحيح.",
       fail: "لم يتم الإرسال. يرجى المحاولة مرة أخرى أو مراسلتنا مباشرة.",
       thanks: "شكرًا لكم — بياناتكم في طريقها إلينا.",
       thanksNamed: "شكرًا لك يا {n} — بياناتكم في طريقها إلينا.",
       thanksBody: "سنحتفظ ببياناتكم بأمان ونرسل دعوتكم في الوقت المناسب.",
+      thanksBodyDigital: "سنحتفظ ببياناتكم بأمان ونرسل دعوتكم بالبريد الإلكتروني في الوقت المناسب.",
       again: "إرسال بيانات أسرة أخرى",
       help: 'هل لديكم سؤال؟ راسلونا عبر <a href="mailto:hello@randandcian.com">hello@randandcian.com</a>',
       langBtn: "English", langBtnLang: "en", dark: "تبديل الوضع الداكن"
@@ -609,8 +652,27 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
     { id: "address", wrap: "f-address" },
     { id: "email", wrap: "f-email" }
   ];
+  var addrRow = document.getElementById("row-address");
+  var addrEl = document.getElementById("address");
+  var formatWrap = document.getElementById("f-format");
+  function format() {
+    var r = form.querySelector('input[name="invite_format"]:checked');
+    return r ? r.value : "";
+  }
+  function syncFormat() {
+    var physical = format() === "Physical";
+    addrRow.hidden = !physical;
+    addrEl.disabled = !physical;   // a disabled field is skipped by FormData and validation
+    if (!physical) document.getElementById("f-address").classList.remove("invalid");
+    if (format()) formatWrap.classList.remove("invalid");
+  }
+  form.querySelectorAll('input[name="invite_format"]').forEach(function (r) {
+    r.addEventListener("change", syncFormat);
+  });
+  syncFormat();
   function validate(c) {
     var el = document.getElementById(c.id);
+    if (el.disabled) return true;
     el.value = el.value.replace(/^\s+/, "");
     var ok = el.value.trim() !== "" && el.checkValidity();
     document.getElementById(c.wrap).classList.toggle("invalid", !ok);
@@ -625,8 +687,11 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
     });
   });
 
+  var sentFormat = "";
   function setThanks() {
     var d = T[lang];
+    document.getElementById("thanksBody").textContent =
+      sentFormat === "Digital" ? d.thanksBodyDigital : d.thanksBody;
     document.getElementById("thanksTitle").textContent =
       lastName ? d.thanksNamed.replace("{n}", lastName) : d.thanks;
   }
@@ -634,6 +699,10 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var firstBad = null;
+    if (!format()) {
+      formatWrap.classList.add("invalid");
+      firstBad = form.querySelector('input[name="invite_format"]');
+    }
     checks.forEach(function (c) { if (!validate(c) && !firstBad) firstBad = document.getElementById(c.id); });
     if (firstBad) { firstBad.focus(); return; }
 
@@ -656,6 +725,7 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
       .then(function (res) { if (!res[0].ok) throw new Error("fail"); })
       .then(function () {
         lastName = document.getElementById("name").value.trim().split(/\s+/)[0];
+        sentFormat = format();
         setThanks();
         env.classList.add("is-sent");
         form.setAttribute("aria-hidden", "true");
@@ -668,12 +738,13 @@ html[lang="ar"] .thanks h2 { font-family: 'Amiri', serif; }
   });
 
   document.getElementById("againBtn").addEventListener("click", function () {
-    form.reset(); lastName = "";
+    form.reset(); lastName = ""; sentFormat = ""; syncFormat();
+    formatWrap.classList.remove("invalid");
     checks.forEach(function (c) { document.getElementById(c.wrap).classList.remove("invalid"); });
     env.classList.remove("is-sent");
     form.inert = false; form.removeAttribute("aria-hidden");
     back.setAttribute("aria-hidden", "true");
-    setTimeout(function () { document.getElementById("name").focus(); }, 600);
+    setTimeout(function () { form.querySelector('input[name="invite_format"]').focus(); }, 600);
   });
 
   var savedLang = load("gd-lang");
